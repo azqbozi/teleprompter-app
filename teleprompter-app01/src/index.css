@@ -1,0 +1,119 @@
+:root {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: #FFFFFF;
+  background-color: #000000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* 顶部装饰栏 */
+.top-accent-bar {
+  width: 100vw;
+  height: 4px;
+  background-color: #111111;
+  border-bottom: 2px solid #00D1FF;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+/* 阅读辅助线 */
+.reading-guide {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  transform: translateY(-50%);
+  background-color: rgba(0, 209, 255, 0.2);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* 提词模式容器 */
+.prompter-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  z-index: 50;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.prompter-text {
+  padding: 50vh 5vw;
+  line-height: 1.6;
+  text-align: center;
+  transition: transform 0.1s linear;
+}
+
+.prompter-text.mirrored {
+  transform: scaleX(-1);
+}
+
+/* 倒计时覆盖层 */
+.countdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.countdown-number {
+  font-size: 120px;
+  font-weight: 700;
+  color: #00D1FF;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .prompter-text {
+    padding: 40vh 3vw;
+  }
+}
